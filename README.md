@@ -286,3 +286,15 @@ Plase check whether installed the MySQL, because the package PyMySQL will be dep
 
 ============== 2017-04-03 =============<br>
 1. Fix the oslo_log and jinja syntax bug<br>
+
+## Tags REST API (Added Feature)
+
+Full CRUD API for managing blog post tags.
+
+| Method | Endpoint              | Description    | Status Codes  |
+|--------|-----------------------|----------------|---------------|
+| GET    | /api/v1/tags          | List all tags  | 200           |
+| POST   | /api/v1/tags          | Create a tag   | 201, 400      |
+| GET    | /api/v1/tags/<id>     | Get a tag      | 200, 404      |
+| PUT    | /api/v1/tags/<id>     | Update a tag   | 200, 400, 404 |
+| DELETE | /api/v1/tags/<id>     | Delete a tag   | 200, 404      |
