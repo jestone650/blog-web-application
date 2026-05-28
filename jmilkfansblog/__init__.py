@@ -23,6 +23,7 @@ from jmilkfansblog.extensions import youku
 from jmilkfansblog.tasks import on_reminder_save
 from jmilkfansblog.controllers import admin
 from jmilkfansblog.i18n import _LI
+from jmilkfansblog.api.tags import TagListAPI, TagAPI
 
 
 LOG = logging.getLogger(__name__)
@@ -74,6 +75,17 @@ def create_app(object_name):
         AuthApi,
         '/api/auth',
         endpoint='restful_api_auth')
+
+    # Tags API
+    restful_api.add_resource(
+        TagListAPI,
+        '/api/v1/tags',
+        endpoint='restful_api_tags')
+    restful_api.add_resource(
+        TagAPI,
+        '/api/v1/tags/<int:tag_id>',
+        endpoint='restful_api_tag')
+
     restful_api.init_app(app)
 
     # Init the Flask-DebugToolbar via app object
